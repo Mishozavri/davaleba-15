@@ -1,0 +1,56 @@
+<h2>1. Movie EXACT</h2>
+{% for m in movie_exact %}
+    <p>{{ m.title }} - {{ m.genre }} - {{ m.duration_minutes }} - {{ m.rating }}</p>
+{% empty %}
+    <p>No movie found.</p>
+{% endfor %}
+
+<h2>2. Viewers CONTAINS Last Name</h2>
+{% for v in viewers_contains_lastname %}
+    <p>{{ v.first_name }} {{ v.last_name }} — {{ v.email }}</p>
+{% endfor %}
+
+<h2>3. Genre STARTS WITH</h2>
+{% for m in genre_starts %}
+    <p>{{ m.title }}</p>
+{% endfor %}
+
+<h2>4. Email ENDSWITH</h2>
+{% for v in email_ends %}
+    <p>{{ v.first_name }} {{ v.last_name }} — {{ v.email }}</p>
+{% endfor %}
+
+<h2>5. Long Movies (duration > 120)</h2>
+{% for m in long_movies %}
+    <p>{{ m.title }} — {{ m.duration_minutes }}</p>
+{% endfor %}
+
+<h2>6. High Score Reviews (score ≥ 8)</h2>
+{% for r in high_score_reviews %}
+    <p>{{ r.movie.title }} — {{ r.viewer }} — {{ r.score }}</p>
+{% endfor %}
+
+<h2>7. Low Rating Movies (rating < 5)</h2>
+{% for m in low_rating_movies %}
+    <p>{{ m.title }} — {{ m.rating }}</p>
+{% endfor %}
+
+<h2>8. Young Viewers (age ≤ 18)</h2>
+{% for v in young_viewers %}
+    <p>{{ v.first_name }} — {{ v.age }}</p>
+{% endfor %}
+
+<h2>9. Medium Length Movies (90–150)</h2>
+{% for m in medium_length_movies %}
+    <p>{{ m.title }} — {{ m.duration_minutes }}</p>
+{% endfor %}
+
+<h2>10. Movies IN list</h2>
+{% for m in movies_in_list %}
+    <p>{{ m.title }}</p>
+{% endfor %}
+
+<h2>11. Reviews without viewer</h2>
+{% for r in reviews_without_viewer %}
+    <p>{{ r.movie.title }} — {{ r.score }}</p>
+{% endfor %}
